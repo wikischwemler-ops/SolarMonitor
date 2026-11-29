@@ -68,9 +68,9 @@
    "rssi_avg": -56.6,
    "ap_avg": -75.2,
    "lat_avg": 468.5,
-   "lost": 15,
-   "up_n": 15,
-   "up_ms_sum": 103701,
+   "lost": 18,
+   "up_n": 16,
+   "up_ms_sum": 110527,
    "up_ms_max": 7289
   }
  },
@@ -92,21 +92,21 @@
   "lat": 272.0
  },
  "total_kwh": 793.8,
- "updated": 1795948917,
+ "updated": 1795949095,
  "net": {
-  "ts": 1795948917,
-  "up_ms": 6831,
-  "lost": 11
+  "ts": 1795949095,
+  "up_ms": 6826,
+  "lost": 3
  },
  "esp": {
-  "ts": 1795948917,
-  "boots": 162,
+  "ts": 1795949095,
+  "boots": 165,
   "power_ons": 1,
   "reset": 1,
   "wifi_ms": 1325,
-  "fails": 12,
-  "rssi": -56,
-  "night": false,
+  "fails": 15,
+  "rssi": -53,
+  "night": true,
   "ip": "192.168.0.114",
   "logger_ip": "192.168.0.155",
   "name": "ESP32_sMonitor"
