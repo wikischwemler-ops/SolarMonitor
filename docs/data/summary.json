@@ -68,9 +68,9 @@
    "rssi_avg": -56.6,
    "ap_avg": -75.2,
    "lat_avg": 468.5,
-   "lost": 4,
-   "up_n": 14,
-   "up_ms_sum": 96870,
+   "lost": 15,
+   "up_n": 15,
+   "up_ms_sum": 103701,
    "up_ms_max": 7289
   }
  },
@@ -92,20 +92,20 @@
   "lat": 272.0
  },
  "total_kwh": 793.8,
- "updated": 1795948258,
+ "updated": 1795948917,
  "net": {
-  "ts": 1795948258,
-  "up_ms": 6857,
-  "lost": 1
+  "ts": 1795948917,
+  "up_ms": 6831,
+  "lost": 11
  },
  "esp": {
-  "ts": 1795948258,
-  "boots": 151,
+  "ts": 1795948917,
+  "boots": 162,
   "power_ons": 1,
   "reset": 1,
-  "wifi_ms": 1275,
-  "fails": 1,
-  "rssi": -53,
+  "wifi_ms": 1325,
+  "fails": 12,
+  "rssi": -56,
   "night": false,
   "ip": "192.168.0.114",
   "logger_ip": "192.168.0.155",
