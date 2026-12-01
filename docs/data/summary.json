@@ -92,21 +92,21 @@
   "lat": 272.0
  },
  "total_kwh": 793.8,
- "updated": 1796105657,
+ "updated": 1796105829,
  "net": {
   "ts": 1795949095,
   "up_ms": 6826,
   "lost": 3
  },
  "esp": {
-  "ts": 1796105657,
-  "boots": 12,
+  "ts": 1796105829,
+  "boots": 15,
   "power_ons": 1,
   "reset": 1,
   "wifi_ms": 1325,
-  "fails": 12,
-  "rssi": -54,
-  "night": false,
+  "fails": 15,
+  "rssi": -57,
+  "night": true,
   "ip": "192.168.0.112",
   "logger_ip": "192.168.0.155",
   "name": "ESP32_sMonitor"
