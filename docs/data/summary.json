@@ -108,20 +108,20 @@
   "lat": 357.0
  },
  "total_kwh": 794.0,
- "updated": 1797605298,
+ "updated": 1797605978,
  "net": {
   "ts": 1796138168,
   "up_ms": 7056,
   "lost": 10
  },
  "esp": {
-  "ts": 1797605298,
+  "ts": 1797605978,
   "boots": 1,
   "power_ons": 1,
   "reset": 1,
-  "wifi_ms": 4690,
+  "wifi_ms": 1438,
   "fails": 1,
-  "rssi": -64,
+  "rssi": -51,
   "night": false,
   "ip": "192.168.0.113",
   "logger_ip": "192.168.0.155",
