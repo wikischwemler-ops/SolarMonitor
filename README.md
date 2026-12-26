@@ -131,6 +131,38 @@ Repo → Settings → Pages → *Deploy from a branch* → `main` / `/docs`.
   (Token in `GH_TOKEN`).
 - Testzeilen ohne Hardware: Actions → *Messwerte einsammeln* → *Run workflow*.
 
+## KI-Anbindung (MCP)
+
+Mit dem MCP-Server [`tools/mcp_server.py`](tools/mcp_server.py) beantwortet Claude oder ein anderes KI-Programm Fragen
+zur Anlage, z. B. „Wie viel Strom kam diese Woche?“ Er liest nur und kann nichts verstellen.
+
+1. [uv](https://docs.astral.sh/uv/) installieren: `winget install astral-sh.uv` (lädt Python-Bibliotheken beim ersten Start selbst).
+2. In Claude Code eintragen (Pfad anpassen):
+
+   ```powershell
+   claude mcp add --scope user solarmonitor -- uv run --script D:\Pfad\zu\SolarMonitor\tools\mcp_server.py
+   ```
+
+   Im Repo-Ordner selbst meldet `.mcp.json` den Server schon an. Für Claude Desktop in `claude_desktop_config.json`:
+
+   ```json
+   {"mcpServers": {"solarmonitor": {"command": "uv", "args": ["run", "--script", "D:\\Pfad\\zu\\SolarMonitor\\tools\\mcp_server.py"]}}}
+   ```
+
+| Werkzeug | Liefert |
+|---|---|
+| `status` | letzte Messung mit Alter, Gesamtertrag, Lebenszeichen des ESP32 |
+| `ertrag` | kWh je Tag, Woche, Monat oder Jahr, Summe, bester Tag, höchste Leistung |
+| `tagesverlauf` | Leistung, Module und Temperatur eines Tages je Zeitabschnitt |
+| `verbindung` | WLAN-Signal, Antwortzeiten, verlorene Abfragen, Neustarts |
+| `live_messung` | aktuelle Werte direkt vom Wechselrichter, nur im Heimnetz und bei Tageslicht |
+
+Die Daten kommen vom veröffentlichten Stand auf GitHub. Einstellungen über Umgebungsvariablen:
+`SOLARMONITOR_LOGGER_SN` (WIFI-Nummer, nur für `live_messung`), `SOLARMONITOR_LOGGER_IP` (Standard `192.168.0.155`),
+`SOLARMONITOR_DATEN` (anderer Ordner oder andere Adresse mit `summary.json`).
+
+Tests: `uv run --with pytest --with "mcp>=1.10,<2" --with pysolarmanv5 --with tzdata pytest tests`
+
 ## Projektstruktur
 
 ```
@@ -139,6 +171,7 @@ firmware/            ESP32-Firmware (PlatformIO, Arduino)
   include/           Root-Zertifikate, secrets.example.h
 tools/ingest.py      Prüft Messzeilen und schreibt docs/data (läuft in der Action)
 tools/pc_collector.py  Test-/Ersatz-Collector für den PC
+tools/mcp_server.py  MCP-Server für KI-Programme (Tests in tests/)
 docs/                Dashboard (GitHub Pages) und Messdaten
 .github/workflows/   Action „Messwerte einsammeln“
 ```

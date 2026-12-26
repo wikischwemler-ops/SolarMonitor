@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "solarmonitor": {
+      "command": "uv",
+      "args": ["run", "--script", "tools/mcp_server.py"],
+      "env": {
+        "SOLARMONITOR_LOGGER_SN": "${SOLARMONITOR_LOGGER_SN:-}",
+        "SOLARMONITOR_LOGGER_IP": "${SOLARMONITOR_LOGGER_IP:-192.168.0.155}"
+      }
+    }
+  }
+}
