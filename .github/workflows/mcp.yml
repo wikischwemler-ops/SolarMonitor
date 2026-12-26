@@ -34,5 +34,10 @@ jobs:
           mkdir release
           git archive --format=zip --prefix=SolarMonitor-MCP/ -o "release/SolarMonitor-MCP-$version.zip" HEAD tools/ingest.py tools/mcp_server.py tools/pc_collector.py README.md
           (cd release && sha256sum *.zip > SHA256SUMS.txt)
-          gh release create "mcp-v$version" release/* --target "$GITHUB_SHA" --latest=false \
-            --title "MCP-Server $version" --notes-file .github/mcp-release.md
+          text=(--title "SolarMonitor MCP $version" --notes-file .github/mcp-release.md)
+          if gh release view "mcp-v$version" > /dev/null 2>&1; then
+            # schon veröffentlicht: nur Titel und Text anpassen, die Dateien bleiben
+            gh release edit "mcp-v$version" "${text[@]}"
+          else
+            gh release create "mcp-v$version" release/* --target "$GITHUB_SHA" --latest=false "${text[@]}"
+          fi

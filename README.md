@@ -133,21 +133,29 @@ Repo → Settings → Pages → *Deploy from a branch* → `main` / `/docs`.
 
 ## KI-Anbindung (MCP)
 
-Mit dem MCP-Server [`tools/mcp_server.py`](tools/mcp_server.py) beantwortet Claude oder ein anderes KI-Programm Fragen
+Mit dem MCP-Server [`tools/mcp_server.py`](tools/mcp_server.py) beantwortet ein KI-Programm Fragen
 zur Anlage, z. B. „Wie viel Strom kam diese Woche?“ Er liest nur und kann nichts verstellen.
 
 1. [uv](https://docs.astral.sh/uv/) installieren: `winget install astral-sh.uv` (lädt Python-Bibliotheken beim ersten Start selbst).
-2. In Claude Code eintragen (Pfad anpassen):
+2. Den Server eintragen (Pfad anpassen).
 
-   ```powershell
-   claude mcp add --scope user solarmonitor -- uv run --script D:\Pfad\zu\SolarMonitor\tools\mcp_server.py
-   ```
-
-   Im Repo-Ordner selbst meldet `.mcp.json` den Server schon an. Für Claude Desktop in `claude_desktop_config.json`:
+   Der Server läuft mit jedem KI-Programm, das MCP über stdio unterstützt. Die meisten nehmen diesen Eintrag in ihrer MCP-Konfiguration:
 
    ```json
    {"mcpServers": {"solarmonitor": {"command": "uv", "args": ["run", "--script", "D:\\Pfad\\zu\\SolarMonitor\\tools\\mcp_server.py"]}}}
    ```
+
+   | Programm | Wo eintragen |
+   |---|---|
+   | Claude Desktop | Einstellungen, Entwickler, Konfiguration bearbeiten |
+   | Gemini CLI | `%USERPROFILE%\.gemini\settings.json` |
+   | GitHub Copilot | `%USERPROFILE%\.copilot\mcp-config.json`, im Eintrag zusätzlich `"type": "stdio", "tools": ["*"]` |
+   | ChatGPT, Codex | `codex mcp add solarmonitor -- uv run --script D:\Pfad\zu\SolarMonitor\tools\mcp_server.py` |
+   | Claude Code | `claude mcp add --scope user solarmonitor -- uv run --script D:\Pfad\zu\SolarMonitor\tools\mcp_server.py` |
+
+   Andere Programme: dort einen MCP-Server vom Typ „stdio“ mit demselben Befehl anlegen.
+
+   Claude Code erkennt ihn im Repo-Ordner selbst über `.mcp.json`.
 
 | Werkzeug | Liefert |
 |---|---|
