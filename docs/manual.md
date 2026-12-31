@@ -12,7 +12,7 @@ Full manual. Short version: [README.md](../README.md)
 </p>
 
 <p align="center">
-  <img src="img/dashboard-dark.png" alt="Dashboard in dark mode: live gauge, energy flow, yields" width="900">
+  <img src="img/dashboard-dark.png" alt="Dashboard in dark mode: live gauge, energy flow, yields, connection" width="700">
 </p>
 
 ---
@@ -30,7 +30,7 @@ Full manual. Short version: [README.md](../README.md)
 | 🔋 **Economical and robust** | the ESP32 is awake for only about 4 s per minute and sleeps otherwise (deep sleep); every pass is a fresh start. GitHub is free of charge (public repo) |
 
 <p align="center">
-  <img src="img/dashboard-mobile.png" alt="Dashboard on the phone" width="300">
+  <img src="img/dashboard-mobile.png" alt="Dashboard on the phone, whole page" width="106">
   &nbsp;&nbsp;
   <img src="img/dashboard-desktop.png" alt="Dashboard on the desktop, whole page" width="520">
 </p>

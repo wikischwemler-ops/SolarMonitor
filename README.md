@@ -4,9 +4,9 @@ Monitors a balcony solar system with a Bosswerk BW-MI600 around the clock, witho
 
 **[Open the live dashboard](https://wikischwemler-ops.github.io/SolarMonitor/)**
 
-![The whole dashboard on the desktop](docs/img/dashboard-desktop.png)
-
-<img src="docs/img/dashboard-mobile.png" alt="The dashboard on the phone" width="300">
+| Desktop | Phone |
+|:---:|:---:|
+| <img src="docs/img/dashboard-desktop.png" alt="The whole dashboard on the desktop" width="600"> | <img src="docs/img/dashboard-mobile.png" alt="The whole dashboard on the phone" width="122"> |
 
 *Pictures with sample data.*
 
