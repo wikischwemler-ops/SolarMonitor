@@ -19,4 +19,4 @@ Monitors a balcony solar system with a Bosswerk BW-MI600 around the clock, witho
 
 ## Set up
 
-You need an ESP32 DevKit, a USB power supply and 2.4 GHz Wi-Fi, no soldering. Step by step, hardware, operation and MCP: [manual (German)](docs/handbuch.md).
+You need an ESP32 DevKit, a USB power supply and 2.4 GHz Wi-Fi, no soldering. Step by step, hardware, operation and MCP: [manual](docs/manual.md).
