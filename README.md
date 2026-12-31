@@ -1,22 +1,22 @@
 # SolarMonitor
 
-Überwacht ein Balkonkraftwerk mit Bosswerk BW-MI600 rund um die Uhr, ohne App und Cloud des Herstellers. Ein ESP32 liest den Wechselrichter jede Minute im Heimnetz aus, GitHub speichert die Werte und zeigt sie als Dashboard.
+Monitors a balcony solar system with a Bosswerk BW-MI600 around the clock, without the manufacturer's app and cloud. An ESP32 reads the inverter every minute in the home network, GitHub stores the values and shows them as a dashboard.
 
-**[Live-Dashboard öffnen](https://wikischwemler-ops.github.io/SolarMonitor/)**
+**[Open the live dashboard](https://wikischwemler-ops.github.io/SolarMonitor/)**
 
-![Das ganze Dashboard am Desktop](docs/img/dashboard-desktop.png)
+![The whole dashboard on the desktop](docs/img/dashboard-desktop.png)
 
-<img src="docs/img/dashboard-mobile.png" alt="Das Dashboard am Handy" width="300">
+<img src="docs/img/dashboard-mobile.png" alt="The dashboard on the phone" width="300">
 
-*Bilder mit Beispieldaten.*
+*Pictures with sample data.*
 
-## Kurz gesagt
+## Key points
 
-- Leistung, Energiefluss und Wirkungsgrad live
-- Tagesverläufe, Kennlinien und Erträge je Tag, Woche, Monat und Jahr
-- Hell und dunkel, für Handy, Tablet und Desktop
-- MCP-Server für Fragen an die Daten
+- Power, energy flow and efficiency live
+- Daily curves, characteristics and yields per day, week, month and year
+- Light and dark, for phone, tablet and desktop
+- MCP server for questions about the data
 
-## Einrichten
+## Set up
 
-Nötig sind ein ESP32-DevKit, ein USB-Netzteil und WLAN mit 2,4 GHz, kein Löten. Schritt für Schritt, Hardware, Betrieb und MCP: [Handbuch](docs/handbuch.md).
+You need an ESP32 DevKit, a USB power supply and 2.4 GHz Wi-Fi, no soldering. Step by step, hardware, operation and MCP: [manual (German)](docs/handbuch.md).
